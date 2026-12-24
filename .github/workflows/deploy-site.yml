@@ -38,6 +38,9 @@ jobs:
         run: scripts/quality_gates.sh --verbose
 
   deploy:
+    # toolpath.net is published by the upstream repository. A fork has no
+    # Cloudflare credentials, and its copy of the site can be out of date.
+    if: github.repository == 'empathic/toolpath'
     needs: ci
     runs-on: ubuntu-latest
     permissions:
