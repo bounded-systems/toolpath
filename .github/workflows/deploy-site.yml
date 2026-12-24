@@ -35,14 +35,7 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
 
       - name: Quality gates # same gates as `just ci`
-        run: |
-          rc=0; scripts/quality_gates.sh > gates.txt 2>&1 || rc=$?
-          cat gates.txt
-          if [ "$rc" -ne 0 ]; then
-            m=$(grep -v ': PASS' gates.txt | tail -c 12000); m=${m//'%'/%25}; m=${m//$'\n'/%0A}
-            echo "::error title=quality gates::$m"
-          fi
-          exit "$rc"
+        run: scripts/quality_gates.sh --verbose
 
   deploy:
     # toolpath.net is published by the upstream repository. A fork has no
