@@ -140,7 +140,11 @@ fn status(path: &Path) -> Result<()> {
         // An env token carries no identity — do not invent one. `whoami` asks
         // the server, which is the only place the answer actually lives.
         None => {
-            println!("Authenticated to {} via {}", session.url, session.source.describe());
+            println!(
+                "Authenticated to {} via {}",
+                session.url,
+                session.source.describe()
+            );
             println!("  user: not known locally — run `path auth whoami` to ask the server");
         }
     }
