@@ -204,7 +204,7 @@ path
     incept      # file/stdin-shaped sibling of `export <provider> --project` (claude, cursor)
     track
       init      --file PATH --actor ACTOR [--title TEXT] [--base-uri URI] [--base-ref REF]
-      step      --session FILE --seq N [--actor ACTOR] [--intent TEXT]
+      step      --session FILE --seq N --parent-seq N [--actor ACTOR]
       visit     --session FILE --seq N
       note      --session FILE --intent TEXT
       export    --session FILE
@@ -281,7 +281,7 @@ path p list codex --format tsv \
 ### Core types
 
 ```rust
-use toolpath::{Step, Path, Base, Graph};
+use toolpath::v1::{Step, Path, Base, Graph};
 
 let step = Step::new("step-001", "human:alex", "2026-01-29T10:00:00Z")
     .with_parent("step-000")
@@ -303,7 +303,7 @@ let json = graph.to_json_pretty()?;
 ### Query operations
 
 ```rust
-use toolpath::query;
+use toolpath::v1::query;
 
 let ancestors = query::ancestors(&path.steps, &path.path.head);
 let dead_ends = query::dead_ends(&path.steps, &path.path.head);
